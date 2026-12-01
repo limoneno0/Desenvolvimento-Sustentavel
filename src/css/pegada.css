@@ -87,8 +87,8 @@
 .fonte {
     font-size: 0.75rem;
     font-weight: 400;
-    color: #8a99a8; /* ou rgba(0, 0, 0, 0.45) / rgba(255, 255, 255, 0.5) se o fundo for escuro */
-    display: block; /* opcional: joga para a linha de baixo de forma limpa */
+    color: #8a99a8; 
+    display: block; 
     margin-top: 4px;
 }
 
