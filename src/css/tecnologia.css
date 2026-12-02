@@ -1,0 +1,839 @@
+/* so o que e exclusivo dessa pagina. base, header, dropdown, rodape e icones vem do home.css */
+
+
+/* "setores" marcado como pagina atual no menu */
+
+.dropdown-toggle.active {
+    color: #075b2c;
+    border-bottom: 2px solid #075b2c;
+}
+
+
+/* banner */
+
+.tecnologia-hero {
+    width: 100%;
+    min-height: 340px;
+
+    margin: -96px 0 0;            /* sobe para ficar atras da navbar */
+    padding: 120px 0 56px max(20px, calc((100vw - 1280px) / 2 + 20px));
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    background: linear-gradient(110deg, #f4f8ef, #f8faf6);
+}
+
+.tecnologia-hero-content {
+    width: 56%;
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: 58px 1fr;
+    column-gap: 22px;
+    align-items: center;
+}
+
+.tecnologia-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.tecnologia-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    display: block;
+}
+
+.tecnologia-hero-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background-color: #f2b640;
+    color: #ffffff;
+}
+
+.tecnologia-hero-icon .icon {
+    width: 28px;
+    height: 28px;
+}
+
+.tecnologia-hero h1 {
+    font-size: clamp(34px, 3.4vw, 50px);
+    line-height: 1.1;
+    font-weight: 600;
+    color: #151515;
+}
+
+.tecnologia-hero-subtitulo {
+    grid-column: 2;
+
+    margin: 2px 0 20px;
+
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: #5b7a62;
+}
+
+.tecnologia-hero p {
+    grid-column: 2;
+    max-width: 560px;
+
+    font-size: 15px;
+    line-height: 1.55;
+    color: #4a5a60;
+}
+
+
+/* layout em duas colunas */
+
+.tecnologia-layout {
+    width: 100%;
+    max-width: 1280px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.tec-principal,
+.tec-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.tec-card {
+    background-color: #ffffff;
+    border: 1px solid #e5ede2;
+    border-radius: 16px;
+}
+
+/* paineis: so o da aba escolhida aparece (o tecnologia.js troca) */
+
+.tec-painel {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.tec-painel.ativo {
+    display: flex;
+}
+
+/* fora da visao geral nao ha coluna lateral e o conteudo ocupa a largura toda */
+.tecnologia-layout.sem-lateral {
+    grid-template-columns: 1fr;
+}
+
+.tecnologia-layout.sem-lateral .tec-lateral {
+    display: none;
+}
+
+.tecnologia-layout.sem-lateral .tec-dicas {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+
+/* abas (trocam o conteudo da pagina) */
+
+.tec-abas {
+    display: flex;
+    gap: 44px;
+    padding-left: 4px;
+}
+
+.tec-abas a {
+    padding: 8px 0 10px;
+
+    border-bottom: 3px solid transparent;
+
+    font-size: 15px;
+    color: #5b6d6a;
+
+    transition: 0.3s;
+}
+
+.tec-abas a:hover,
+.tec-abas a.ativa {
+    color: #2f6b43;
+}
+
+.tec-abas a.ativa {
+    border-bottom-color: #2f6b43;
+    font-weight: 600;
+}
+/* o impacto do setor */
+
+.tec-impacto-setor {
+    padding: 22px 24px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 28px;
+    align-items: start;
+}
+
+.tec-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 10px;
+}
+
+.tec-titulo-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background-color: #2f7a4b;
+    color: #ffffff;
+}
+
+.tec-titulo-icon .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.tec-impacto-setor h2 {
+    font-size: 23px;
+    font-weight: 500;
+    color: #1d1d1d;
+}
+
+.tec-impacto-setor-texto p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5b6d6a;
+}
+
+.tec-destaque {
+    padding: 18px 20px;
+
+    background-color: #eef5ec;
+    border: 1px solid #dce9d8;
+    border-radius: 14px;
+}
+
+.tec-destaque h3 {
+    font-size: 21px;
+    font-weight: 500;
+    color: #2f6b43;
+
+    margin-bottom: 8px;
+}
+
+.tec-destaque p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #5b6d6a;
+
+    margin-bottom: 14px;
+}
+
+.tec-destaque small {
+    font-size: 13px;
+    color: #5b6d6a;
+}
+
+
+/* dados do setor */
+
+.tec-dados-setor {
+    padding: 20px 24px 24px;
+}
+
+.tec-titulo-verde {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 21px;
+    font-weight: 500;
+    color: #2f6b43;
+
+    margin-bottom: 16px;
+}
+
+.tec-titulo-verde .icon {
+    width: 28px;
+    height: 28px;
+}
+
+.tec-dados {
+    list-style: none;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.tec-dado {
+    padding: 14px 16px;
+
+    border: 1px solid;
+    border-radius: 12px;
+}
+
+.tec-dado-topo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 8px;
+}
+
+.tec-dado-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    color: #ffffff;
+}
+
+.tec-dado-icon .icon {
+    width: 15px;
+    height: 15px;
+}
+
+.tec-dado strong {
+    font-size: 21px;
+    color: #151515;
+}
+
+.tec-dado p {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #6d7f78;
+
+    margin-bottom: 8px;
+}
+
+.tec-dado small {
+    font-size: 10px;
+    color: #8a9a94;
+}
+
+.tec-dado.verde   { background: #eef5ec; border-color: #d7e8d3; }
+.tec-dado.azul    { background: #eaf2fd; border-color: #cfdff7; }
+.tec-dado.roxo    { background: #f1ecfb; border-color: #ddd0f3; }
+.tec-dado.laranja { background: #fdf5e8; border-color: #f3dfae; }
+
+.tec-dado.verde   .tec-dado-icon { background: #8fc39b; }
+.tec-dado.azul    .tec-dado-icon { background: #5b9bf0; }
+.tec-dado.roxo    .tec-dado-icon { background: #9b6fe0; }
+.tec-dado.laranja .tec-dado-icon { background: #f4c26a; }
+
+/* CO2 desenhado com texto pq nao existe icone para ele */
+.tec-co2 {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    line-height: 1;
+}
+
+.tec-co2 sub {
+    font-size: 7px;
+    vertical-align: baseline;
+    position: relative;
+    top: 2px;
+}
+
+
+/* o que podemos fazer */
+
+.tec-fazer {
+    padding: 16px 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    background-color: #f1f7ef;
+    border: 1px solid #e0ebdd;
+    border-radius: 16px;
+}
+
+.tec-fazer-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background-color: #e1ede0;
+    color: #3f8a55;
+}
+
+.tec-fazer-icon .icon {
+    width: 24px;
+    height: 24px;
+}
+
+.tec-fazer-texto {
+    flex: 1;
+}
+
+.tec-fazer h2 {
+    font-size: 19px;
+    font-weight: 500;
+    color: #2f6b43;
+
+    margin-bottom: 4px;
+}
+
+.tec-fazer-texto p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #6d7f78;
+}
+
+.tec-botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    flex-shrink: 0;
+    white-space: nowrap;
+
+    padding: 13px 28px;
+
+    border-radius: 30px;
+    background-color: #1f5c36;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.tec-botao .icon {
+    width: 18px;
+    height: 18px;
+}
+
+.tec-botao:hover {
+    background-color: #2f7a4b;
+}
+
+
+/* principais impactos */
+
+.tec-impactos {
+    padding: 22px 24px;
+
+    background-color: #f1f7ef;
+    border-color: #e0ebdd;
+}
+
+.tec-impactos h2 {
+    font-size: 21px;
+    font-weight: 500;
+    color: #2f6b43;
+
+    margin-bottom: 12px;
+}
+
+.tec-impactos ul {
+    list-style: none;
+}
+
+.tec-impacto {
+    padding: 10px 0;
+
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    align-items: center;
+    gap: 14px;
+}
+
+.tec-impacto-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background-color: #2f7a4b;
+    color: #ffffff;
+}
+
+.tec-impacto-icon .icon {
+    width: 19px;
+    height: 19px;
+}
+
+.tec-impacto-icon .tec-co2 {
+    font-size: 11px;
+}
+
+.tec-impacto-icon .tec-co2 sub {
+    font-size: 8px;
+}
+
+.tec-impacto h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: #222222;
+
+    margin-bottom: 2px;
+}
+
+.tec-impacto p {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #7b8b97;
+}
+
+
+/* voce sabia */
+
+.tec-sabia {
+    padding: 20px 24px;
+
+    position: relative;
+    overflow: hidden;
+
+    background-color: #f1f7ef;
+    border-color: #e0ebdd;
+}
+
+.tec-sabia-topo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+.tec-sabia-icon {
+    width: 28px;
+    height: 28px;
+    color: #3f8a55;
+}
+
+.tec-sabia h2 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #2f6b43;
+}
+
+.tec-sabia p {
+    max-width: 70%;
+
+    font-size: 13px;
+    line-height: 1.5;
+    color: #5b6d6a;
+}
+
+.tec-sabia-decoracao {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+
+    width: 64px;
+    height: 64px;
+
+    color: #4c9a5a;
+    opacity: 0.22;
+    pointer-events: none;
+}
+
+
+/* secoes como reduzir e fontes */
+
+.tec-secao {
+    padding: 22px 24px 24px;
+}
+
+.tec-secao h2 {
+    font-size: 23px;
+    font-weight: 500;
+    color: #1d1d1d;
+}
+
+.tec-secao-intro {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5b6d6a;
+
+    margin-bottom: 18px;
+}
+
+/* dicas */
+
+.tec-dicas {
+    list-style: none;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.tec-dica {
+    padding: 16px;
+
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    align-items: start;
+    gap: 14px;
+
+    background-color: #f1f7ef;
+    border: 1px solid #e0ebdd;
+    border-radius: 14px;
+}
+
+.tec-dica-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background-color: #2f7a4b;
+    color: #ffffff;
+}
+
+.tec-dica-icon .icon {
+    width: 19px;
+    height: 19px;
+}
+
+.tec-dica h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: #222222;
+
+    margin-bottom: 4px;
+}
+
+.tec-dica p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #6d7f78;
+}
+
+/* referencias numeradas */
+
+.tec-referencias {
+    list-style: none;
+    counter-reset: ref;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    max-height: 350px;          /* altura da lista: com 5 fontes cabe, da 6a em diante rola */
+    overflow-y: auto;
+    padding-right: 8px;         /* a barra de rolagem nao encosta nos itens */
+
+    scrollbar-width: thin;      /* barra fina (firefox) */
+    scrollbar-color: #a9cdb1 transparent;
+}
+
+.tec-referencias::-webkit-scrollbar {        /* barra fina (chrome, edge, safari) */
+    width: 8px;
+}
+
+.tec-referencias::-webkit-scrollbar-thumb {
+    background-color: #a9cdb1;
+    border-radius: 8px;
+}
+
+.tec-referencias::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tec-referencias li {
+    counter-increment: ref;
+    position: relative;
+    flex-shrink: 0;             /* os itens nao encolhem para caber na altura */
+
+    padding: 12px 16px 12px 52px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    background-color: #f7faf6;
+    border: 1px solid #e5ede2;
+    border-radius: 12px;
+}
+
+.tec-referencias li::before {
+    content: counter(ref);
+
+    position: absolute;
+    left: 16px;
+    top: 12px;
+
+    width: 24px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background-color: #2f7a4b;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tec-referencias strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: #222222;
+}
+
+.tec-referencias span {
+    font-size: 12.5px;
+    color: #6d7f78;
+}
+
+.tec-referencias a {
+    color: #2f7a4b;
+    text-decoration: underline;
+}
+
+
+/* card lateral fontes e referencia */
+
+.tec-fontes {
+    padding: 18px 24px;
+
+    display: grid;
+    grid-template-columns: 26px 1fr 20px;
+    align-items: center;
+    gap: 14px;
+
+    background-color: #f7faf6;
+    transition: 0.3s;
+}
+
+.tec-fontes:hover {
+    background-color: #eef5ec;
+}
+
+.tec-fontes-icon {
+    width: 26px;
+    height: 26px;
+    color: #2f6b43;
+}
+
+.tec-fontes h3 {
+    font-size: 17px;
+    font-weight: 500;
+    color: #2c4a39;
+
+    margin-bottom: 3px;
+}
+
+.tec-fontes p {
+    font-size: 12px;
+    color: #7b8b97;
+}
+
+.tec-fontes-seta {
+    width: 18px;
+    height: 18px;
+    color: #5b6d6a;
+}
+
+
+/* responsividade */
+
+@media (max-width: 1024px) {
+    .tecnologia-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .tec-dados {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tecnologia-layout.sem-lateral .tec-dicas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .tecnologia-hero {
+        margin-top: 0;
+        padding: 40px 20px;
+        min-height: 0;
+    }
+
+    .tecnologia-hero-content {
+        width: 100%;
+    }
+
+    .tecnologia-hero-bg {
+        opacity: 0.35;      /* o texto continua legivel por cima da imagem */
+    }
+
+    .tec-abas {
+        gap: 24px;
+        overflow-x: auto;
+    }
+
+    .tec-impacto-setor {
+        grid-template-columns: 1fr;
+    }
+
+    .tec-fazer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tec-dicas,
+    .tecnologia-layout.sem-lateral .tec-dicas {
+        grid-template-columns: 1fr;
+    }
+
+    .tec-sabia p {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .tec-dados {
+        grid-template-columns: 1fr;
+    }
+}
