@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, inititrans-scale=1.0">
+
+    <title>Transporte | Emissões e Logistica</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+
+    <!-- home.css traz o que se repete (base, header, dropdown, rodape, icones); transporte.css so o que e desta pagina -->
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/transporte.css">
+    <script src="../js/home.js" defer></script>
+    <script src="../js/transporte.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ícones (sprite svg, fica escondido e é reaproveitado na página inteira) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+        <symbol id="icon-energia" viewBox="0 0 24 24">
+            <path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" />
+        </symbol>
+
+        <symbol id="icon-agropecuaria" viewBox="0 0 24 24">
+            <path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" />
+            <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" />
+        </symbol>
+
+        <symbol id="icon-moda" viewBox="0 0 24 24">
+            <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+        </symbol>
+
+        <symbol id="icon-alimentacao" viewBox="0 0 24 24">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+            <path d="M7 2v20" />
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+        </symbol>
+
+        <symbol id="icon-transporte" viewBox="0 0 24 24">
+            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+            <path d="M15 18H9" />
+            <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+            <circle cx="17" cy="18" r="2" />
+            <circle cx="7" cy="18" r="2" />
+        </symbol>
+
+        <symbol id="icon-mineracao" viewBox="0 0 24 24">
+            <path d="M10.5 3 8 9l4 13 4-13-2.5-6" />
+            <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" />
+            <path d="M2 9h20" />
+        </symbol>
+
+        <symbol id="icon-construcao" viewBox="0 0 24 24">
+            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+            <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </symbol>
+
+        <symbol id="icon-tecnologia" viewBox="0 0 24 24">
+            <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" />
+            <path d="M10 19v-3.96 3.15" />
+            <path d="M7 19h5" />
+            <rect width="6" height="10" x="16" y="12" rx="2" />
+        </symbol>
+
+        <symbol id="icon-brota" viewBox="0 0 24 24">
+            <path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
+            <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
+            <path d="M5 21h14" />
+        </symbol>
+
+        <symbol id="icon-seta-baixo" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6" />
+        </symbol>
+
+        <symbol id="icon-seta-direita" viewBox="0 0 24 24">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+        </symbol>
+
+        <symbol id="icon-pessoas" viewBox="0 0 24 24">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <circle cx="9" cy="7" r="4" />
+        </symbol>
+
+        <symbol id="icon-gota" viewBox="0 0 24 24">
+            <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" />
+        </symbol>
+
+        <symbol id="icon-pinheiro" viewBox="0 0 24 24">
+            <path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z" />
+            <path d="M12 22v-3" />
+        </symbol>
+
+        <symbol id="icon-lampada" viewBox="0 0 24 24">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+            <path d="M9 18h6" />
+            <path d="M10 22h4" />
+        </symbol>
+
+        <symbol id="icon-arquivo" viewBox="0 0 24 24">
+            <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+            <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+            <path d="M10 9H8" />
+            <path d="M16 13H8" />
+            <path d="M16 17H8" />
+        </symbol>
+
+        <symbol id="icon-reciclar" viewBox="0 0 24 24">
+            <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5" />
+            <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12" />
+            <path d="m14 16-3 3 3 3" />
+            <path d="M8.293 13.596 7.196 9.5 3.1 10.598" />
+            <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843" />
+            <path d="m13.378 9.633 4.096 1.098 1.097-4.096" />
+        </symbol>
+
+        <symbol id="icon-barras" viewBox="0 0 24 24">
+            <path d="M5 21v-6" />
+            <path d="M12 21V9" />
+            <path d="M19 21V3" />
+        </symbol>
+
+        <symbol id="icon-cesta" viewBox="0 0 24 24">
+            <path d="m15 11-1 9" />
+            <path d="m19 11-4-7" />
+            <path d="M2 11h20" />
+            <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" />
+            <path d="M4.5 15.5h15" />
+            <path d="m5 11 4-7" />
+            <path d="m9 11 1 9" />
+        </symbol>
+
+        <symbol id="icon-cenoura" viewBox="0 0 24 24">
+            <path d="M15 16a1 1 0 0 0-7-7q-4 4-5.987 12.385a.5.5 0 0 0 .602.602Q11 20 15 16l-3-3" />
+            <path d="M15 9q4 4 7 0-3-4-7 0 4-4 0-7-4 3 0 7" />
+            <path d="m8 15-2.58-2.58" />
+        </symbol>
+
+        <symbol id="icon-loja" viewBox="0 0 24 24">
+            <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" />
+            <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" />
+            <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" />
+        </symbol>
+
+        <symbol id="icon-geladeira" viewBox="0 0 24 24">
+            <path d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6Z" />
+            <path d="M5 10h14" />
+            <path d="M15 7v6" />
+        </symbol>
+
+        <symbol id="icon-trigo" viewBox="0 0 24 24">
+            <path d="M2 22 16 8" />
+            <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+            <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+            <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+            <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" />
+            <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />
+            <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />
+            <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />
+        </symbol>
+
+        <symbol id="icon-engrenagem" viewBox="0 0 24 24">
+            <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+            <circle cx="12" cy="12" r="3" />
+        </symbol>
+
+        <symbol id="icon-saude" viewBox="0 0 24 24">
+            <path d="M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z" />
+        </symbol>
+
+        <symbol id="icon-pneu" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 12v.01" />
+        </symbol>
+
+        <symbol id="icon-microplastico" viewBox="0 0 24 24">
+            <path d="M2 15c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0 2 1.5 2 1.5" />
+            <path d="M2 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0 2 1.5 2 1.5" />
+            <circle cx="7" cy="8" r="1.5" />
+            <circle cx="13" cy="6" r="1" />
+            <circle cx="17" cy="10" r="1.5" />
+        </symbol>
+
+        <symbol id="icon-fabrica" viewBox="0 0 24 24">
+            <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+            <path d="M17 18h1" />
+            <path d="M12 18h1" />
+            <path d="M7 18h1" />
+        </symbol>
+
+    </svg>
+
+
+    <!-- header -->
+    <header class="header">
+        <div class="navbar">
+
+            <a href="home.html" class="logo">
+                <span class="logo-icon">
+                    <img src="../../assets/home/planta_icon.PNG" alt="">
+                </span>
+                <span>Nome do site</span>
+            </a>
+
+            <nav class="menu">
+                <a href="home.html">Início</a>
+
+                <div class="dropdown">
+                    <button class="dropdown-toggle active" type="button" aria-expanded="false">
+                        Setores
+                        <span class="dropdown-arrow">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-seta-baixo"></use></svg>
+                        </span>
+                    </button>
+
+                    <div class="dropdown-menu">
+                        <a href="energia.html">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-energia"></use></svg>
+                            Energia
+                        </a>
+                        <a href="agropecuaria.html">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-agropecuaria"></use></svg>
+                            Agropecuária
+                        </a>
+                        <a href="modatextil.html">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-moda"></use></svg>
+                            Moda e têxtil
+                        </a>
+                        <a href="alimentos.html">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-alimentacao"></use></svg>
+                            transporte
+                        </a>
+                        <a href="transporte.html">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-transporte"></use></svg>
+                            Transporte
+                        </a>
+                        <a href="mineracao.html">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-mineracao"></use></svg>
+                            Mineração
+                        </a>
+                        <a href="construcao-civil.html">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-construcao"></use></svg>
+                            Construção Civil
+                        </a>
+                        <a href="tecnologia.html">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-tecnologia"></use></svg>
+                            Tecnologia
+                        </a>
+                    </div>
+                </div>
+
+                <a href="pegada.html">Pegada ecológica</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- banner -->
+        <section class="transporte-hero">
+
+            <div class="transporte-hero-content">
+
+                <span class="transporte-hero-icon">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-transporte"></use></svg>
+                </span>
+
+                <h1>Transporte</h1>
+
+                <span class="transporte-hero-subtitulo">Emissões e Logistica</span>
+
+                <p>
+                    O setor de transporte é essencial para o desenvolvimento de uma país e seu progresso, 
+                    permitindo acessibilidade e mobilidade as pessoas e mercadorias. 
+                    Porém a forma com que é feita pode ter mais ou menos impacto negativo ambiental.
+                </p>
+
+            </div>
+
+            <!-- imagem de fundo do banner -->
+            <div class="transporte-hero-bg">
+                <img src="../../assets/transporte/transporte_banner.jpg" alt="">
+            </div>
+
+        </section>
+
+
+        <div class="transporte-layout">
+
+            <!-- coluna principal -->
+            <div class="trans-principal">
+
+                <nav class="trans-abas" aria-label="Seções da página">
+                    <a href="#visao-geral" class="ativa">Visão geral</a>
+                    <a href="#como-reduzir">Como reduzir</a>
+                    <a href="#fontes">Fontes</a>
+                </nav>
+
+                <div class="trans-painel ativo" id="visao-geral">
+
+                    <!-- o impacto do setor -->
+                    <section class="trans-card trans-impacto-setor">
+
+                        <div class="trans-impacto-setor-texto">
+                            <div class="trans-titulo">
+                                <span class="trans-titulo-icon"><svg class="icon" aria-hidden="true"><use href="#icon-brota"></use></svg></span>
+                                <h2>O impacto do setor</h2>
+                            </div>
+                            <p>
+                                No Brasil grande parte do transporte de pessoas e mercadorias é feita por transporte rodoviário, 
+                                uma grande fonte de poluição do ar devido a emissão de grandes quantidades de gases de efeito estufa como o 
+                                dióxido de carbono (CO²) e monóxido de carbono (CO). 
+                            </p>
+                        </div>
+
+                        <div class="trans-destaque">
+                            <h3>34%</h3>
+                            <p>
+                                das emissões totais de dióxido de carbono foram feitas por automóveis, 
+                                enquanto caminhões semipesados ficaram com 22% em 2024. 
+                            </p>
+                            <small>Fonte: IEMA, 2025.</small>
+                        </div>
+
+                    </section>
+
+
+                    <!-- dados do setor -->
+                    <section class="trans-card trans-dados-setor">
+
+                        <h2 class="trans-titulo-verde">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-barras"></use></svg>
+                            Dados do setor
+                        </h2>
+
+                        <ul class="trans-dados">
+                            <li class="trans-dado verde">
+                                <div class="trans-dado-topo">
+                                    <span class="trans-dado-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pinheiro"></use></svg></span>
+                                    <strong>475 milhões</strong>
+                                </div>
+                                <p>de animais silvestres morrem atropelados todos os anos nas estradas brasileiras</p>
+                                <small>Fonte: FaunaNews (dados: CBEE)</small>
+                            </li>
+                            <li class="trans-dado azul">
+                                <div class="trans-dado-topo">
+                                    <span class="trans-dado-icon"><svg class="icon" aria-hidden="true"><use href="#icon-fabrica"></use></svg></span>
+                                    <strong>80%</strong>
+                                </div>
+                                <p>dos carror novos no Brasil ainda são dependentes de combustão</p>
+                                <small>Fonte: SBTnews, 2026</small>
+                            </li>
+                            <li class="trans-dado roxo">
+                                <div class="trans-dado-topo">
+                                    <span class="trans-dado-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pessoas"></use></svg></span>
+                                    <strong>71 milhões</strong>
+                                </div>
+                                <p>de veícuolos na frota brasileira, foi a quantidade atingida em 2024</p>
+                                <small>Fonte: IEMA, 2025</small>
+                            </li>
+                            <li class="trans-dado laranja">
+                                <div class="trans-dado-topo">
+                                    <span class="trans-dado-icon"><svg class="icon" aria-hidden="true"><use href="#icon-microplastico"></use></svg></span>
+                                    <strong>204M de toneladas</strong>
+                                </div>
+                                <p>são as emissões totais de CO₂, CH₄ e N₂O juntos em 2024</p>
+                                <small>Fonte: IEMA, 2025</small>
+                            </li>
+                        </ul>
+
+                    </section>
+
+
+                    <!-- o que podemos fazer -->
+                    <section class="trans-fazer">
+
+                        <span class="trans-fazer-icon"><svg class="icon" aria-hidden="true"><use href="#icon-brota"></use></svg></span>
+
+                        <div class="trans-fazer-texto">
+                            <h2>O que podemos fazer?</h2>
+                            <p>
+                                Pequenas atitudes fazem uma grande diferença! Confira algumas
+                                ações que ajudam a reduzir o desperdício e os impactos do setor
+                                de transporte no dia a dia.
+                            </p>
+                        </div>
+
+                        <a href="#como-reduzir" class="trans-botao">
+                            Ver dicas práticas
+                            <svg class="icon" aria-hidden="true"><use href="#icon-seta-direita"></use></svg>
+                        </a>
+
+                    </section>
+
+                </div>
+
+
+                <!-- como reduzir -->
+                <div class="trans-painel" id="como-reduzir">
+                    <section class="trans-card trans-secao">
+
+                        <div class="trans-titulo">
+                            <span class="trans-titulo-icon"><svg class="icon" aria-hidden="true"><use href="#icon-brota"></use></svg></span>
+                            <h2>Como reduzir</h2>
+                        </div>
+
+                        <p class="trans-secao-intro">
+                            Mudanças simples no dia a dia, que podem ajudar a diminuir o impacto negativo que a sua vida gera no meio ambiente.
+                        </p>
+
+                        <ul class="trans-dicas">
+                            <li class="trans-dica">
+                                <span class="trans-dica-icon"><svg class="icon" aria-hidden="true"><use href="#icon-gota"></use></svg></span>
+                                <div>
+                                    <h3>Minimizar impactos individuais</h3>
+                                    <p>Ao utilizar combustíveis renováveis, cuidar do equipamento durante o uso e descarta-los corretamente ao fim da sua vida útil é possível diminuir o impacto que sua rotina gera no meio ambiente.</p>
+                                </div>
+                            </li>
+                            <li class="trans-dica">
+                                <span class="trans-dica-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pessoas"></use></svg></span>
+                                <div>
+                                    <h3>Transporte público</h3>
+                                    <p>A dica mais conhecida em relação ao setor de transporte é priorizar o uso de transporte público, ou se isso não se encaixa na sua rotina, diminuir o uso de carros individuais oferecendo e pegando caronas com amigos!</p>
+                                </div>
+                            </li>
+                            <li class="trans-dica">
+                                <span class="trans-dica-icon"><svg class="icon" aria-hidden="true"><use href="#icon-loja"></use></svg></span>
+                                <div>
+                                    <h3>Manter seu veículo regulado</h3>
+                                    <p>A manutenção preventiva, calibragem correta dos peneus e a condução suave reduzem o consumo e emissão de poluentes.</p>
+                                </div>
+                            </li>
+                        </ul>
+
+                    </section>
+                </div>
+
+
+                <!-- fontes -->
+                <div class="trans-painel" id="fontes">
+                    <section class="trans-card trans-secao">
+
+                        <div class="trans-titulo">
+                            <span class="trans-titulo-icon"><svg class="icon" aria-hidden="true"><use href="#icon-arquivo"></use></svg></span>
+                            <h2>Fontes</h2>
+                        </div>
+
+                        <p class="trans-secao-intro">
+                            Os dados e materiais usados nesta página vêm das fontes abaixo.
+                        </p>
+
+                        <ol class="trans-referencias">
+                            <li>
+                                <strong>Impactos do setor de transporte</strong>
+                                <span>Fonte: PUC Goiás. Disponível em: <a href="https://repositorio.pucgoias.edu.br/jspui/handle/123456789/8058" target="_blank" rel="noopener">https://www.onubrasil.org</a></span>
+                            </li>
+                            <li>
+                                <strong>O problemas do setor de transportes</strong>
+                                <span>Fonte:Ambflex. Disponível em: <a href="https://ambflex.com.br/blog/os-meios-de-transporte-e-seus-impactos-ambientais/" target="_blank" rel="noopener">https://www.unep.org</a></span>
+                            </li>
+                            <li>
+                                <strong>Mortes animais</strong>
+                                <span>Fonte: FaunaNews. Disponível em: <a href="https://faunanews.com.br/impacto-dos-transportes/" target="_blank" rel="noopener">https://www.fao.org</a></span>
+                            </li>
+                            <li>
+                                <strong>Carros elétricos vs a combustão</strong>
+                                <span>Fonte: SBTnews. Disponível em: <a href="https://sbtnews.sbt.com.br/noticia/economia/eletricos-e-hibridos-ja-sao-20-dos-carros-novos-no-brasil" target="_blank" rel="noopener">https://www.fao.org</a></span>
+                            </li>
+                            <li>
+                                <strong>Poluição e gases efeito estufa</strong>
+                                <span>Fonte: IEMA. Disponível em: <a href="https://energiaeambiente.org.br/brasil-atualiza-inventario-de-emissoes-do-transporte-rodoviario-no-pais-20251202" target="_blank" rel="noopener">https://www.fao.org</a></span>
+                            </li>
+                            <li>
+                                <strong>Manutenção do veículo</strong>
+                                <span>Fonte: Prolog. Disponível em: <a href="https://prologapp.com/blog/impacto-ambiental-caminhoes/" target="_blank" rel="noopener">https://www.fao.org</a></span>
+                            </li>
+                            <li>
+                                <strong>Imactos no século 21</strong>
+                                <span>Fonte: NextMotors. Disponível em: <a href="https://wearenextmotors.com/pt-int/blogs/blog/consequencias-e-impacto-do-transporte-no-meio-ambiente-no-seculo-21" target="_blank" rel="noopener">https://www.fao.org</a></span>
+                            </li>
+                            <li>
+                                <strong>Mortes prematuras</strong>
+                                <span>Fonte: TVCultura. Disponível em: <a href="https://cultura.uol.com.br/programas/jornaldatarde/videos/22849_poluicao-de-veiculos-pode-elevar-mortes-prematuras-em-50-ate-2050-aponta-estudo.html" target="_blank" rel="noopener">https://www.fao.org</a></span>
+                            </li>
+                        </ol>
+
+                    </section>
+                </div>
+
+            </div>
+
+
+            <!-- coluna lateral -->
+            <aside class="trans-lateral">
+
+                <section class="trans-card trans-impactos">
+                    <h2>Principais impactos</h2>
+                    <ul>
+                        <li class="trans-impacto">
+                            <span class="trans-impacto-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pinheiro"></use></svg></span>
+                            <div>
+                                <h3>Fragmentação de hábitat</h3>
+                                <p>Estradas e rodovias são também responsáveis pela desrupção da vida animal por poluição sonora e atmosférica e contaminação do solo e água.</p>
+                            </div>
+                        </li>
+                        <li class="trans-impacto">
+                            <span class="trans-impacto-icon"><svg class="icon" aria-hidden="true"><use href="#icon-gota"></use></svg></span>
+                            <div>
+                                <h3>Consumo de recuros naturais</h3>
+                                <p>Combustíveis fósseis usados em veículos são poluentes em todos os seus estágios, desde a extração atá a combustão.</p>
+                            </div>
+                        </li>
+                        <li class="trans-impacto">
+                            <span class="trans-impacto-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pneu"></use></svg></span>
+                            <div>
+                                <h3>Vida útil de partes</h3>
+                                <p>Pneus, óleos e veículos possuem um limite de usabilidade, uma vez que isso é alcançado eles são descartados, se não é feito corretamente podem contaminar o solo e a água.</p>
+                            </div>
+                        </li>
+                        <li class="trans-impacto">
+                            <span class="trans-impacto-icon"><svg class="icon" aria-hidden="true"><use href="#icon-saude"></use></svg></span>
+                            <div>
+                                <h3>Saúde</h3>
+                                <p>A saúde de animais, plantas e pessoas é comprometida com a poluição do ar, água, solo e sonora. Afetando qualidade de vida e longevidade, levando a mortes prematuras.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+
+                <section class="trans-card trans-sabia">
+                    <div class="trans-sabia-topo">
+                        <svg class="icon trans-sabia-icon" aria-hidden="true"><use href="#icon-lampada"></use></svg>
+                        <h2>Você sabia?</h2>
+                    </div>
+                    <p>
+                        Em 2024 foi calculado que 63% da frota brasileira são automóveis, 25% motos, 9% comerciais leves, 3% caminhões e menos de 1% ônibus.
+                    </p>
+                    <svg class="icon trans-sabia-decoracao" aria-hidden="true"><use href="#icon-engrenagem"></use></svg>
+                </section>
+
+
+                <a href="#fontes" class="trans-card trans-fontes">
+                    <svg class="icon trans-fontes-icon" aria-hidden="true"><use href="#icon-arquivo"></use></svg>
+                    <div>
+                        <h3>Fontes e referências</h3>
+                        <p>Veja as fontes dos dados e materiais utilizados nesta seção.</p>
+                    </div>
+                    <svg class="icon trans-fontes-seta" aria-hidden="true"><use href="#icon-seta-baixo"></use></svg>
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- rodape -->
+    <footer class="footer" id="sobre">
+
+        <img src="../../assets/home/footer.PNG" alt="Ilustração de natureza">
+
+        <div class="footer-content">
+            <span>Projeto de Extensão, PUC-Campinas</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#icon-brota"></use></svg> ODS 12 e ODS 13</span>
+        </div>
+
+    </footer>
+
+</body>
+</html>
